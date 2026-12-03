@@ -23,7 +23,7 @@ const AuthorGuidelines = ()=>{
     </div>
 
                     <div className="doc_container">
-                        <a href="/docs/Author_Guidelines1.doc" download="Paper Format" className="doc_details" >Click here for paper format of IET Conference Proceeding</a>
+                        <a href="/docs/Author_Guidelines1.doc" download="Paper Format" className="doc_details" >Click here for paper format</a>
                     </div>
                 </div>
                 <div className="rightContainer">

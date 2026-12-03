@@ -12,7 +12,7 @@ const ImportantDates = () => {
         { event: "Camera Ready Paper Submission", date: [/*'October 01, 2025',*/'August 10, 2027'] },
         
         { event: "Last Date of Registration", date: ['September 10, 2027'] },
-        { event: "Conference Date", date: ['October 08-09, 2027'] },
+        { event: "Conference Date", date: ['December 04-05, 2027'] },
         /*{ event: "Early Bird Registration" , date:['October 10, 2025']},*/
     ];
 

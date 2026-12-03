@@ -18,7 +18,7 @@ const Footer = () => {
         <div className="footer-section about">
           <h3>PerCAA 2027</h3>
           <p>
-            International Symposium on Pervasive Computing Advances and Applications (PerCAA 2027),
+            International Conference on Pervasive Computing Advances and Applications (PerCAA 2027),
             hosted by Poornima College of Engineering, Jaipur.
           </p>
         </div>

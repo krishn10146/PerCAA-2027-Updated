@@ -1,107 +1,106 @@
 {
 "Guest": [
       {
-        "name": "Dr. Sharat Kaushik",
-        "institution": "NGF College",
-        "location": "Faridabad, India",
-        "title": "Director",
-        "img":"/oc/sharat.png"
-      },
-      {
-        "name": "Dr. Narumol Chumuang",
-        "institution": "",
-        "location": "Ratchaburi, Thailand",
-        "title": "Faculty of Industrial Technology",
-        "img":"/oc/narumol.png"
-      },
-      {
-        "name": "Dr. Nidhi Singhal",
+        "name": "To be announced",
         "institution": "",
         "location": "",
-        "title": "Founder & CEO, Ameliorate Global Pvt. Ltd.",
-        "img":"/oc/nidhi.jpg"
+        "title": "",
+        "img":""
       },
       {
-        "name": "Dr. Kathrin Kind",
-        "institution": "Paris School of Management (PSM)",
-        "location": "Paris",
-        "title":"Professor",
-        "img":"/oc/kathrin.jpeg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title": "",
+        "img":""
       },
       {
-        "name": "Dr. Anuj Kumar",
-        "institution": "Rushford Business School",
-        "location": "Switzerland",
-        "title":"Head of Research and Associate Professor",
-        "img":"/oc/anuj.jpg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title": "",
+        "img":""
+      },
+      {
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title": "",
+        "img":""
+      },
+      {
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title": "",
+        "img":""
       }
       
     ],
     "SessionChair": [
       {
-        "name": "Mr. Karthick Cherladine",
-        "institution": "Senior Solution Architect & Global Carrier Network Integration, MVNO Connect LLC",
-        "location": "United States",
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
         "title":"",
-        "img":"/oc/karthick.jpg"
+        "img":""
       },
       
       {
-        "name": "Mr. Tanvir Rahman Akash",
-        "institution": "Researcher and IIBA member, Trine University",
-        "location": "United States",
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
         "title":"",
-        "img":"/oc/tanvir.jpg"
+        "img":""
       },
       {
-        "name": "Dr. Keshav Kaushik",
-        "institution": "Center for Cyber Security and Cryptology, Sharda School of Computer Science & Engineering, Sharda University",
-        "location": "Greater Noida, India",
-        "title":"Associate Professor",
-        "img":"/oc/Dr.Keshav Kaushik.jpg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title":"",
+        "img":""
       },
       {
-        "name": "Dr. Savita Shiwani",
-        "institution": "Poornima University ",
-        "location": "Jaipur",
-        "title":"HoD (Computer Application) & Professor",
-        "img":"/oc/Dr.Savita Shiwani.jpg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title":"",
+        "img":""
       },
       {
-        "name": "Dr. Ankit Agarwal",
-        "institution": "Indian Institute of Technology",
-        "location": "Madras , Chennai",
-        "title":"Course Instructor at Indian Institute of Technology, Madras Co-Founder of Cloud-DF Solution",
-        "img":"/oc/Dr. Ankit Agarwal.jpg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title":"",
+        "img":""
       },
       {
-        "name": "Dr. Ashish kumar Tripathi",
-        "institution": "Department of Computer Science, MNIT",
-        "location": "Jaipur",
-        "title":"Assistant Professor",
-        "img":"/oc/ashish.jpg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title":"",
+        "img":""
       },
       {
-        "name": "Dr.Aditya Dubey",
-        "institution": "Madhav Institute of Technology & Science",
-        "location": "Gwalior",
-        "title":"Assistant Professor",
-        "img":"/oc/Aditya Dubey.jpg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title":"",
+        "img":""
       },
       {
-        "name": "Dr.Abhishek Thakur",
-        "institution": "Chitkara University",
-        "location": "Chandigarh",
-        "title":"Associate Professor",
-        "img":"/oc/Dr. Abishek Thakur.jpg"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title":"",
+        "img":""
       },
       {
-      
-        "name": "Dr. Birendra Kr. Saraswat",
-        "institution": "GL Bajaj Institute of Technology & Management",
-        "location": " Greater Noida, India",
-        "title":"Associate Professor in the Department of Information Technology",
-        "img":"/oc/birendra_kumar.png"
+        "name": "To be announced",
+        "institution": "",
+        "location": "",
+        "title":"",
+        "img":""
       }
       
     ]

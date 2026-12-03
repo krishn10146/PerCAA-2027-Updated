@@ -9,49 +9,17 @@ import { IconContext } from "react-icons";
 import ImportantBanner from "../ImportantLink/ImportantLink";
 
 function Home() {
-  const [showPopUp , setShowPopUp] = useState(false);
-  const closebuttonHandler = ()=>{
-    setShowPopUp(!showPopUp)
-  }
-  useEffect(()=>{
-    setTimeout(()=>{
-      setShowPopUp(true);
-    },300)
-  } , [])
+  
   return (
     <>
       {/* <Crousal></Crousal> */}
-      <div className={`${showPopUp ? 'reducedOpacity' : ''}`}>
+      <div>
         <NewCrousal></NewCrousal>
       </div>
       <ImportantBanner/>
 
-      {
-        showPopUp && (
-          <div className={`popup_container ${showPopUp ? 'show' : ''}`}>
-              <div className="top_heading_container">
-                  <div className="top_heading_container_2">
-                    <p className="percaa_pop">PerCAA 2027</p>
-                    {/*<div className="perca_top_sub">Important Links</div>*/}
-                  </div>
-                  <div className="close_icon" onClick={closebuttonHandler}>
-                    <IconContext.Provider value={{ color: "white", size: "30px" }}>
-                    <div onClick={closebuttonHandler} className="close_icon">
-                    <IoMdClose />
-                    </div>
-                    </IconContext.Provider>
-                  </div>
-              </div>
-              <div className="popup_content_container">
-                <div className="popup_content">
-                  <p><span>Note : </span> Submitted Papers will be published by the Institution of Engineering and Technology (IET) on IET Digital Library (Acceptance Pending with IET), indexed by IET Inspec and Standard paper of Conference will be submitted to the following books published under Bentham series. </p><br/><p><strong>Selected papers will be published in Scopus indexed journal special issue.</strong></p>
-                </div>
-                
-              </div>
-          </div>
-        )
-      }
-      <div className={`papaContainer ${showPopUp ? 'reducedOpacity' : ''}`}>
+      
+      <div className="papaContainer">
         <div className="leftContainer">
           <div className="homeContent">
             <div className="homeheading">ABOUT THE CONFERENCE</div>

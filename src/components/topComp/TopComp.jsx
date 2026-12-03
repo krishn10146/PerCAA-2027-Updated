@@ -26,7 +26,7 @@ function TopComp() {
         <div className="top-head">
           {/* <div className='top-line'>International Conference on Pervasive Computing Advances and Applications</div> */}
           <div className='top-line percaa'>PerCAA 2027</div>
-          <div className="topmarquee">4<sup>th</sup> International Symposium on Pervasive Computing Advances and Applications</div>
+          <div className="topmarquee">4<sup>th</sup> International Conference on Pervasive Computing Advances and Applications</div>
           
           {/*<div className='sponsor'>TECHNICALLY SPONSERED BY MEERUT & JAIPUR ACM PROFESSIONAL CHAPTER</div>
           {/*<div className='top'>
@@ -37,7 +37,7 @@ function TopComp() {
           <img className='spocus_LOGO' src={spocus_LOGO} alt='spocus_LOGO'  />
         </div>
         </div>*/}
-          <div className='top-line'> 08<sup>th</sup> - 09<sup>th</sup> October, 2027 </div>
+          <div className='top-line'> 04<sup>th</sup> - 05<sup>th</sup> December, 2027 </div>
         </div>
         {/*<div className="top-logos">
           {/* <img src={acm} alt="Poornima College Of Engineering" className='sp_logo' /> 

@@ -31,19 +31,12 @@
         "institution": "PCE",
         "location": "Jaipur",
         "img":"/oc/pankaj Dhemla.jpeg"
-      },
-      {
-        "name": "Aryan Chaudhary",
-        "title": "Chief Scientific Advisor",
-        "institution": "Bio Tech Sphere Research, India",
-        "additionalInfo": "Chair, Meerut ACM Professional Chapter",
-        "img":"/oc/Aryan.jpg"
       }
     ],
     "OrganizingChair": [
         {
             "name": "Dr. Nikita Jain",
-            "title": "Professor and Head",
+            "title": "Professor ",
             "institution": "PCE",
             "location": "Jaipur, Rajasthan",
             "img":"/oc/Nikita Jain.jpeg"
@@ -72,14 +65,14 @@
         "name": "Mr. Manish Dubey",
         "institution": "PCE",
         "location": "Jaipur",
-        "title":"Deputy Head & Assistant Professor",
+        "title":"Head of Department",
         "img":"/oc/Manish Dubey.jpeg"
       },
       {
         "name": "Mr. Shirish Mohan Dubey",
         "institution": "PCE",
         "location": "Jaipur",
-        "title":"Assistant Professor",
+        "title":"Deputy Head of Department",
         "img":"/oc/Shirish Mohan Dubey.png"
       },
       {
@@ -128,45 +121,43 @@
         "location": "Jaipur",
         "title": "Assistant Professor",
         "img":"/oc/Amit Kumar.jpeg"
-      }
-    ],
-    "WebTeam": [
+      },
       {
         "name": "Mr. Sachin Jain",
         "institution": "PCE",
         "location": "Jaipur",
         "title": "Assistant Professor",
         "img":"/oc/Sachin Jain.jpeg"
-      },
-      {
-        "name": "Mr. Rohit Singh Rajput",
+        }
+    ],
+    "WebTeam": [
+        {
+        "name": "Ms. Harshita Virwani",
         "institution": "PCE",
         "location": "Jaipur",
-        "title": "Assistant Professor",
-        "img":"/oc/Rohit Rajput.jpeg"
-      }
+        "title": "Associate Professor",
+        "img": ""
+      },
+        {
+        "name": "Ms. Chitra Thinger",
+        "institution": "PCE",
+        "location": "Jaipur",
+        "title": "Associate Professor",
+        "img": ""
+        }   
+      
         
     ],
     "WebTeamStudents":[
       {
-        "name": "Nayan Mathur",
+        "name": "Prince Raj Singh Amera",
         "details": "Student Coordinator,  2nd Year, Computer Science & Engineering , PCE , Jaipur",
-        "img":"/oc/Nayan Mathur.jpg"
+        "img":"/oc/Prince Raj Singh Amera.jpg"
       },
       {
-        "name": "Prakhar Mathur",
+        "name": "Krishna Sharma",
         "details": "Student Coordinator,  2nd Year, Computer Science & Engineering, PCE , Jaipur",
-        "img":"/oc/Prakhar Mathur.jpg"
-      },
-      {
-        "name": "Nisha Leharwani",
-        "details": "Student Coordinator,  2nd Year, Computer Science & Engineering, PCE , Jaipur",
-        "img":"/oc/Nisha Leharwani.jpg"
-      },
-      {
-        "name": "Yukti Nankani",
-        "details": "Student Coordinator,  2nd Year, Computer Science & Engineering, PCE , Jaipur",
-        "img":"/oc/Yukti Nankani.jpg"
+        "img":"/oc/Krishna Sharma.jpg"
       }
       
     ],
