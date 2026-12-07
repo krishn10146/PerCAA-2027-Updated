@@ -1,116 +1,62 @@
- .crousalCOmponent{
+.crousalCOmponent {
     display: flex;
     justify-content: center;
     align-items: center;
- }
-  
-.carousel { 
+    width: 100%;
+    padding: 25px 0;
+}
+
+.carousel {
     position: relative;
-    width: 82vw;
-    height: 370px;
+    width: min(1200px, calc(100% - 40px));
+    height: clamp(220px, 32vw, 430px);
     overflow: hidden;
-    background-color: #cdcdcd;
-    /* padding: 20px; */
-} 
-  
-.carousel-item .slide-image { 
-    width: 100%; 
-    height: 100%; 
-    background-size: cover; 
-    background-repeat: no-repeat;
-     
-} 
-
-
-  
-.carousel-item { 
-    position: absolute; 
-    width: 100%; 
-    height: 100%; 
-    border: none; 
-    top: 0; 
-    left: 100%; 
-} 
-  
-.carousel-item.active { 
-    left: 0; 
-    transition: all 0.3s ease-out; 
-} 
-  
-.carousel-item div { 
-    height: 100%; 
-} 
-  
-.red { 
-    background-color: red; 
-} 
-  
-.green { 
-    background-color: green; 
-} 
-  
-.yellow { 
-    background-color: yellow; 
-} 
-  
-.violet { 
-    background-color: violet; 
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-
-
-@media (max-width:1400px) {
-
-    .carousel { 
-    position: relative; 
-    width: 100vw; 
-    height: 310px; 
-    overflow: hidden; 
-    background-color: #cdcdcd; 
-    padding: 20px;
-} 
+.carousel-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 100%;
+    overflow: hidden;
 }
-@media (max-width: 1000px) {
-    .carousel {
-        position: relative;
-        width: 85vw;
-        height: 245px;
-        overflow: hidden;
-        background-color: #cdcdcd;
-        padding: 20px;
-    }
+
+.carousel-item.active {
+    left: 0;
+    transition: left 0.7s ease-in-out;
 }
-@media (max-width: 850px) {
-    .carousel {
-        position: relative;
-        width: 85vw;
-        height: 180px;
-        overflow: hidden;
-        background-color: #cdcdcd;
-        padding: 20px;
-    }
+
+.carousel-item .slide-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background-color: #ffffff;
+}
+
+.carousel-item div {
+    height: 100%;
 }
 
 @media (max-width: 600px) {
+    .crousalCOmponent {
+        padding: 15px 0;
+    }
+
     .carousel {
-        position: relative;
-        width: 85vw;
-        height: 150px;
-        overflow: hidden;
-        background-color: #cdcdcd;
-        padding: 20px;
+        width: calc(100% - 24px);
+        height: 190px;
+        border-radius: 8px;
     }
 }
 
-
-
-@media (max-width: 500px) {
+@media (max-width: 400px) {
     .carousel {
-        position: relative;
-        width: 90vw;
-        height: 120px;
-        overflow: hidden;
-        background-color: #cdcdcd;
-        padding: 20px;
+        height: 155px;
     }
 }

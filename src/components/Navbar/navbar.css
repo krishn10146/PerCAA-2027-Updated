@@ -15,7 +15,7 @@
 
 .navbar {
   user-select: none;
-  background-color: rgb(22, 75, 150);
+  background-color: #A84316;
   overflow: visible;
   width: 100vw;
   height: 6vh;
@@ -43,7 +43,7 @@
 }
 
 .navbar ul li a:hover {
-  background-color: #1a0987;
+  background-color: #7C2D12;
   border-radius: 20px;
 }
 
@@ -55,7 +55,7 @@
   left: 50%;
   transform: translateX(-50%);
   
-  background: rgba(0, 66, 208, 0.65);
+  background: rgba(168, 67, 22, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 

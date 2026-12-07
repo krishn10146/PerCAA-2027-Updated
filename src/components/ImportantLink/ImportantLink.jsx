@@ -3,8 +3,8 @@ import "./ImportantLink.css";
 
 const ImportantBanner = () => {
   return (
-    <div className="important-banner">
-      <div className="important-label">IMPORTANT</div>
+    <div className="per-caa-important-banner">
+      <div className="per-caa-important-label">IMPORTANT</div>
       {/* <div className="marquee-container">
         <div className="marquee-content">
           <a

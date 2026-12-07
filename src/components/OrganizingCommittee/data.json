@@ -5,7 +5,7 @@
             "title": "Director General",
             "institution": "Poornima Group",
             "location": "Jaipur",
-            "img":"/oc/MKM Shah.jpg"
+            "img":"public/oc/MKM Shah.jpg"
           },
           {
             "name": "Sh. Rahul Singhi",
@@ -136,14 +136,14 @@
         "institution": "PCE",
         "location": "Jaipur",
         "title": "Associate Professor",
-        "img": ""
+        "img": "/oc/harshita.jpeg"
       },
         {
         "name": "Ms. Chitra Thinger",
         "institution": "PCE",
         "location": "Jaipur",
         "title": "Associate Professor",
-        "img": ""
+        "img": "/oc/chitrathinger.jpeg"
         }   
       
         
@@ -152,12 +152,12 @@
       {
         "name": "Prince Raj Singh Amera",
         "details": "Student Coordinator,  2nd Year, Computer Science & Engineering , PCE , Jaipur",
-        "img":"/oc/Prince Raj Singh Amera.jpg"
+        "img": "/oc/princeraj.jpeg"
       },
       {
         "name": "Krishna Sharma",
         "details": "Student Coordinator,  2nd Year, Computer Science & Engineering, PCE , Jaipur",
-        "img":"/oc/Krishna Sharma.jpg"
+        "img": "/oc/krishna.png"
       }
       
     ],

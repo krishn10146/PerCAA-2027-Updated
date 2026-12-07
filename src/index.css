@@ -1,73 +1,82 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
 * {
-  font-family: "Montserrat", sans-serif;
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: "Montserrat", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #fffaf6;
   color: #414141;
 }
 
-body{
-  overflow-x: hidden;
+#root {
+  min-height: 100vh;
 }
 
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-
+/* Main page layout */
 .papaContainer {
   display: flex;
-  margin: 50px 100px;
-  gap: 30px;
+  align-items: flex-start;
+  gap: 32px;
+  width: calc(100% - 100px);
+  max-width: 1440px;
+  margin: 45px auto 60px;
 }
 
 .leftContainer {
-  width: 70%;
+  flex: 1;
+  min-width: 0;
   height: max-content;
-  /* z-index: -101; */
 }
-.o-m-l{
+
+.rightContainer {
+  flex: 0 0 30%;
+  min-width: 0;
+  height: max-content;
+}
+
+.o-m-l {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
 }
-.rightContainer {
-  width: 30%;
-  height: max-content;
-}
 
-@media screen and (max-width: 1200px) {
-  .papaContainer {
-    margin: 50px 100px;
-  }  
-}
-
+/* Tablet layout */
 @media screen and (max-width: 850px) {
   .papaContainer {
     flex-direction: column;
+    width: calc(100% - 60px);
+    margin: 35px auto;
+    gap: 28px;
   }
 
-  .leftContainer {
-    width: 100%;
-  }
-
+  .leftContainer,
   .rightContainer {
     width: 100%;
+    flex: none;
   }
 }
 
-@media screen and (max-width: 750px) {
-  .papaContainer {
-    margin: 50px;
-  }
-}
-
+/* Mobile layout */
 @media screen and (max-width: 450px) {
   .papaContainer {
-    margin: 30px;
+    width: calc(100% - 32px);
+    margin: 25px auto;
+    gap: 22px;
   }
 }

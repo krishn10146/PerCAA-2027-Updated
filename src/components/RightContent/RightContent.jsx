@@ -40,7 +40,7 @@ const RightContent = () => {
                     {/* <img src={Poornima_Logo} alt="" /> */}
                     {/* <img src={Mnit_logo} alt="" /> */}
                     {/* <img src={ACM_Jaipur} alt="" /> */}
-                    <div class="Poornima">
+                    <div className="Poornima">
                     <img src={Poornima_Logo} alt="" />
                     {/* <img src={Poornima} alt="" /> */}
                     </div>

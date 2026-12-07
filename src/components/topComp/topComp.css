@@ -1,254 +1,160 @@
-.logo-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+/* ===== CONFERENCE HEADER ===== */
 
-.pce_logo {
-  height: 60px;
-}
-
-.pce_video {
-  height: 60px;
-  border-radius: 8px;
-}
-
-@media (max-width: 1023px) {
-  .PerCAA-logo {
-    visibility: hidden;
-  }
-
-  .PerCAA-logo video {
-    visibility: hidden;
-  }
-}
-
-.topComp{
-    width: 100vw;
-    /* padding: 10px; */
-    background-color: rgb(255, 255, 255);
-    /* height: 18vh; */
-    /* background-color: aliceblue; */
-}
-
-.topmarquee{
-    font-size: 1.2rem;
-    width: 70vw;
-}
-
-.top{
-    display: flex;
-    justify-content: space-between;
+.topComp {
     width: 100%;
-    height: 100%;
-    /* gap: 60px; */
-    /* align-items: center; */
-    padding: 15px;
-    text-align: center;
-    /* background-color: rgb(219, 239, 204); */
+    background: linear-gradient(135deg, #ffffff 0%, #f3f7ff 100%);
+    border-bottom: 1px solid #e5eaf2;
+    position: relative;
+    overflow: hidden;
 }
 
-
-.percaa{
-    font-weight: bold;
-    font-size: 45px;
-    letter-spacing: 2px;
-    color:rgb(0, 0, 0);
-}
-
-.top-head{
-    margin-top: 15px;
-    font-size: 18px;
-    font-weight: 700;
-    text-align: center;
-    /* width: 50%; */
-    display: flex;
-    flex-direction: column;
+.topComp > div {
+    min-height: 155px;
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
     align-items: center;
-    justify-content: center;
-    gap:.5rem;
-    margin-bottom: 20px;
-    /* font-weight: 500; */
+    padding: 15px 35px;
 }
+
+/* ===== PERCAA LOGO ===== */
 
 .PerCAA-logo {
+    position: static;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    position: absolute; 
-    top: 50px; 
-    left: 0px; 
-
-    padding: 10px;       
-    margin: 10px;       
+    padding: 0;
+    margin: 0;
 }
 
 .PerCAA-logo video {
-  width: 180px;
-  height: auto;
-  object-fit: contain;
-  border-radius: 12px;
-  filter: blur(0.5px) brightness(1.7);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0.1) 90%);
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0.1) 90%);
+    width: 165px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 10px;
+    filter: none;
+    mask-image: none;
+    -webkit-mask-image: none;
 }
 
+/* ===== CONFERENCE TITLE ===== */
 
-.top-logos {
+.top-head {
+    grid-column: 2;
     display: flex;
-    flex-direction: row;
-    justify-content: space-between; 
-    align-items: center;
-    width: 100%; 
-    padding: 0 10rem; 
-    box-sizing: border-box; 
-    flex-wrap: wrap;
-}
-
-
-
-.smallmarquee{
-
-    display: none;
-    padding: 10px;
-    /* background-color: aliceblue; */
-}
-.top-logos-marquee{
-    display: flex;
-    /* width:12vw; */
-    justify-content: space-evenly;
-    gap: 40px;
-    
-}
-
-.top-logos img{
-    /* margin: 0 20px; */
-    /* width: 6vw; */
-    width: auto;
-    height: 5vw;
-    /* height: auto; */
-}
-
-.IET_LOGO {
-    width: 12.5vw !important;
-}
-
-.sp_logo{
-    width: 12vw !important;
-    height: 3vw !important;
-}
-/* .sp_logo img{
-    width: 10vw;
-} */
-.top-logos-marquee img{
-    /* margin: 0 20px; */
-    width: 15vw;
-    /* height: 5vw; */
-
-}
-.top-logos-marquee{
-    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-}
-
-.top-logos.sp_logo{
-    width: 3vw;
-}
-
-.sponsor{
-    font-size: 1rem;
-    margin-bottom: 0px;
+    text-align: center;
+    gap: 12px;
+    margin: 0;
+    padding: 10px;
+    font-size: 16px;
     font-weight: 500;
 }
-@media screen and (max-width : 920px){
-    .topmarquee{
-        font-size: 1.3rem;
-    }
-    .percaa{
-        font-size: 28px;
-        font-weight: bold;
-    }
-    .top-head{
-        font-size: 18px;
-    }
+
+/* Main title */
+
+.percaa {
+    font-weight: 800;
+    font-size: 45px;
+    letter-spacing: 2px;
+    color: #C45A1A;
 }
 
-@media (max-width:750px) {
-    .smallmarquee{
-        display: block;
+/* Conference description */
+
+.topmarquee {
+    width: 100%;
+    font-size: 17px;
+    font-weight: 600;
+    color: #34445c;
+    letter-spacing: 0.2px;
+}
+
+/* Conference dates */
+
+.top-head .top-line:last-child {
+    font-size: 16px;
+    font-weight: 700;
+    color: #164b96;
+    background: #e8f0ff;
+    padding: 8px 22px;
+    border-radius: 30px;
+}
+
+/* ===== TABLET ===== */
+
+@media screen and (max-width: 1023px) {
+
+    .topComp > div {
+        grid-template-columns: 130px 1fr;
+        min-height: 135px;
+        padding: 12px 20px;
     }
-    .top-logos{
-        /* justify-content: space-around;
-        gap: 12px; */
-        display: none;
+
+    .PerCAA-logo video {
+        width: 120px;
+        height: 90px;
     }
-    .top{
+
+    .percaa {
+        font-size: 35px;
+    }
+
+    .topmarquee {
+        font-size: 14px;
+    }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media screen and (max-width: 600px) {
+
+    .topComp > div {
+        display: flex;
+        flex-direction: column;
+        padding: 12px;
         gap: 5px;
-        justify-content: center;
     }
-    
-}
-@media screen and (max-width : 690px){
-    .top{
-        gap: 10px;
-    }
-    .percaa{
-        font-size: 22px;
-    }
-    .top-head{
-        font-size: 15px;
-    }
-    .top-logos{
-        justify-content: space-around;
-        gap: 15px;
-    }
-    .top-logos img{
-        /* margin: 0 20px; */
-        width: 8vw;
-    
-        height: 10vw;
-    
-    }
-    .sp_logo{
-        width: 15vw !important;
-        height: 6vw !important;
-    }
-}
-@media screen and (max-width : 480px){
-    .top{
-        gap: 5px;
-        justify-content: center;
-    }
-   
 
-   
-    .top-logos img{
-    /* margin: 0 20px; */
-    width: 7vw;
-
-    height: 6vw;
-
-}
-.sp_logo{
-    width: 25vw !important;
-    height: 10vw !important;
-}
-    .topmarquee{
-        font-size: 10px;
-       
+    .PerCAA-logo video {
+        width: 100px;
+        height: 65px;
     }
-    
-    .percaa{
-        font-size: 25px;
+
+    .top-head {
+        gap: 8px;
+        padding: 5px;
     }
-    .top-head{
+
+    .percaa {
+        font-size: 30px;
+    }
+
+    .topmarquee {
         font-size: 12px;
+        line-height: 1.5;
     }
+
+    .top-head .top-line:last-child {
+        font-size: 12px;
+        padding: 7px 16px;
+    }
+
+}
+/* Conference Header Theme */
+
+.topComp {
+    background-color: #ffffff;
 }
 
+.topmarquee {
+    color: #333333;
+}
 
-
+.top-head .top-line:last-child {
+    color: #C45A1A;
+    font-weight: 700;
+}
