@@ -1,10 +1,56 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
+:root {
+  /* Core Brand & Terracotta Palette */
+  --color-primary: #963f0d;
+  --color-primary-dark: #7c2d12;
+  --color-primary-nav: #a84316;
+  --color-accent: #c45a1a;
+
+  /* Surfaces & Warm Tints */
+  --color-bg-page: #fffaf6;
+  --color-bg-surface: #ffffff;
+  --color-bg-tint: #fff7f1;
+  --color-bg-tint-alt: #fff8f3;
+  --color-bg-hover: #fcebdb;
+  --color-pill-bg: #fdf0e6;
+
+  /* Text Hierarchy */
+  --color-text-primary: #2d2d2d;
+  --color-text-body: #414141;
+  --color-text-muted: #5c5550;
+
+  /* Borders & Dividers */
+  --color-border: #ead8cc;
+  --color-border-subtle: #f0e5de;
+  --color-border-light: #eeeeee;
+
+  /* Footer Espresso-Charcoal Palette */
+  --color-footer-bg: #1f1713;
+  --color-footer-border: #3d2e26;
+  --color-footer-accent: #f4a261;
+  --color-footer-text: #ebe3dd;
+  --color-footer-muted: #bcae9f;
+
+  /* Typography */
+  --font-sans: "Montserrat", sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 20px rgba(150, 63, 13, 0.08);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Montserrat", sans-serif;
+  font-family: var(--font-sans);
 }
 
 html {
@@ -19,49 +65,193 @@ body {
 
 body {
   overflow-x: hidden;
-  background-color: #fffaf6;
-  color: #414141;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-body);
+  line-height: 1.6;
 }
 
 #root {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Main page layout */
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ===== MAIN TWO-COLUMN SHELL ===== */
 .papaContainer {
   display: flex;
   align-items: flex-start;
   gap: 32px;
-  width: calc(100% - 100px);
-  max-width: 1440px;
-  margin: 45px auto 60px;
+  width: min(1440px, calc(100% - 100px));
+  margin: 40px auto 56px;
 }
 
 .leftContainer {
   flex: 1;
   min-width: 0;
-  height: max-content;
 }
 
 .rightContainer {
-  flex: 0 0 30%;
+  flex: 0 0 320px;
   min-width: 0;
-  height: max-content;
 }
 
-.o-m-l {
-  display: flex;
-  justify-content: center;
+/* ===== SHARED DESIGN SYSTEM PRIMITIVES ===== */
+.section-heading {
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  color: var(--color-primary);
+  background: var(--color-bg-tint);
+  border-left: 5px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.4px;
+  line-height: 1.35;
+}
+
+.card-surface {
+  background: var(--color-bg-surface);
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-surface p {
+  margin: 0 0 16px;
+  color: var(--color-text-body);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+.card-surface p:last-child {
+  margin-bottom: 0;
+}
+
+/* Buttons & Action Links */
+.btn {
+  display: inline-flex;
   align-items: center;
-  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Tablet layout */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-bg-tint);
+}
+
+/* Academic Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+}
+
+.academic-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-bg-surface);
+  font-size: 0.9rem;
+}
+
+.academic-table thead th,
+.academic-table thead td {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 13px 14px;
+  text-align: left;
+  border: none;
+}
+
+.academic-table td,
+.academic-table th {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-body);
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.academic-table tbody tr:nth-child(even) {
+  background-color: var(--color-bg-tint-alt);
+}
+
+.academic-table tbody tr:hover {
+  background-color: var(--color-bg-hover);
+}
+
+.academic-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.text-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+
+.text-link:hover {
+  color: var(--color-primary-dark);
+}
+
+/* ===== RESPONSIVE SHELL ===== */
+@media screen and (max-width: 1024px) {
+  .papaContainer {
+    width: calc(100% - 60px);
+    gap: 24px;
+  }
+
+  .rightContainer {
+    flex: 0 0 280px;
+  }
+}
+
 @media screen and (max-width: 850px) {
   .papaContainer {
     flex-direction: column;
-    width: calc(100% - 60px);
-    margin: 35px auto;
+    width: calc(100% - 40px);
+    margin: 28px auto 40px;
     gap: 28px;
   }
 
@@ -72,11 +262,33 @@ body {
   }
 }
 
-/* Mobile layout */
+@media screen and (max-width: 600px) {
+  .papaContainer {
+    width: calc(100% - 28px);
+    margin: 22px auto 32px;
+    gap: 22px;
+  }
+
+  .section-heading {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .card-surface {
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .card-surface p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-align: left;
+  }
+}
+
 @media screen and (max-width: 450px) {
   .papaContainer {
-    width: calc(100% - 32px);
-    margin: 25px auto;
-    gap: 22px;
+    width: calc(100% - 24px);
+    margin: 18px auto 28px;
   }
 }

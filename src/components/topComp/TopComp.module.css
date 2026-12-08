@@ -1,0 +1,108 @@
+.topComp {
+  width: 100%;
+  background: linear-gradient(135deg, #ffffff 0%, #fff7f1 100%);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  min-height: 150px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  align-items: center;
+  padding: 16px 35px;
+}
+
+.logoLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logoVideo {
+  width: 165px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.topHead {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.percaa {
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+  letter-spacing: 1.5px;
+  color: var(--color-accent);
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: clamp(0.85rem, 1.3vw, 1.06rem);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.2px;
+}
+
+.dateBadge {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-pill-bg);
+  border: 1px solid var(--color-border);
+  padding: 7px 22px;
+  border-radius: var(--radius-pill);
+}
+
+@media screen and (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 140px 1fr;
+    min-height: 132px;
+    padding: 14px 20px;
+  }
+
+  .logoVideo {
+    width: 120px;
+    height: 88px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px;
+    gap: 6px;
+  }
+
+  .logoVideo {
+    width: 104px;
+    height: 68px;
+  }
+
+  .topHead {
+    gap: 8px;
+    padding: 4px;
+  }
+
+  .subtitle {
+    line-height: 1.45;
+  }
+
+  .dateBadge {
+    font-size: 0.8rem;
+    padding: 6px 16px;
+  }
+}

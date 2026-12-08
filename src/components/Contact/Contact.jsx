@@ -1,55 +1,52 @@
-import './Contact.css'
-import { MdEmail } from "react-icons/md";
-import { FaPhoneAlt } from "react-icons/fa";
-import RightContent from '../RightContent/RightContent';
-import Footer from '../Footer/Footer';
-import ImportantBanner from "../ImportantLink/ImportantLink";
+import PageLayout from "../ui/PageLayout";
+import PageHeading from "../ui/PageHeading";
+import ProfileCard from "../ui/ProfileCard";
+import cardStyles from "../ui/ProfileCard.module.css";
+
+const CONTACTS = [
+  {
+    name: "Dr. Nikita Jain",
+    role: "Organizing Chair",
+    phone: "+91 9413069023",
+    img: "/oc/Nikita Jain.jpeg",
+  },
+  {
+    name: "Dr. Abhishek Sharma",
+    role: "Convenor",
+    phone: "+91 9897257571",
+    img: "/oc/Abhishek_Sharma.jpg",
+  },
+  {
+    name: "Dr. Sonam Gour",
+    role: "Convenor",
+    phone: "+91 9509885411",
+    img: "/oc/Sonam Gour.jpeg",
+  },
+];
 
 const Contact = () => {
-    return (
-        <div>
-            <ImportantBanner />
-            <div className="papaContainer">
-                <div className="leftContainer">
-                    <div className="contact">
-                        <h1 className='contactSectionHeading'>Contact Details for Correspondence / Query</h1>
-                        <div className="container_wrapper">
-                        <div className="container">
-                            <div className="card-contact">
-                                <img src="\oc\Nikita Jain.jpeg" alt="PerCAA Logo" className='contactLogo' />
-                                <h2>Dr. Nikita Jain</h2>
-                                <p style={{fontWeight:"bold" , fontSize:".8rem"}}>Organizing Chair</p>
-                                <p style={{fontWeight:"bold" , fontSize:".8rem" , marginTop:"10px"}}>Contact : +91 9413069023</p>
-                                
-                            </div>
-                            <div className="card-contact">
-                                <img src="\oc\Abhishek_Sharma.jpg" alt="PerCAA Logo" className='contactLogo' />
-                                <h2>Dr. Abhishek Sharma</h2>
-                                <p style={{fontWeight:"bold" , fontSize:".8rem"}}>Convenor</p>
-                                <p style={{fontWeight:"bold" , fontSize:".8rem" , marginTop:"10px"}}>Contact : +91 9897257571</p>
-                                
-                                
-                            </div>
-                            <div className="card-contact">
-                                <img src="\oc\Sonam Gour.jpeg" alt="PerCAA Logo" className='contactLogo' />
-                                <h2>Dr. Sonam Gour</h2>
-                                <p style={{fontWeight:"bold" , fontSize:".8rem"}}>Convenor</p>
-                                <p style={{fontWeight:"bold" , fontSize:".8rem" , marginTop:"10px"}}>Contact : +91 9509885411</p>
-                                
-                                
+  return (
+    <PageLayout>
+      <PageHeading title="Contact Details" />
 
-                            </div>
-                        </div>
-                        </div>
-                        </div>
-                </div>
-                <div className="rightContainer">
-                    <RightContent />
-                </div>
-            </div>
-            <Footer></Footer>
-        </div>
-    )
-}
+      <h2 className="section-heading">
+        Correspondence / Query
+      </h2>
 
-export default Contact
+      <div className={cardStyles.gridWide}>
+        {CONTACTS.map((person) => (
+          <ProfileCard
+            key={person.name}
+            name={person.name}
+            role={person.role}
+            phone={person.phone}
+            img={person.img}
+            variant="circular"
+          />
+        ))}
+      </div>
+    </PageLayout>
+  );
+};
+
+export default Contact;

@@ -1,94 +1,80 @@
-.heading{
-    font-weight: bold;
-    margin: 10px 0;
-    background-color: rgb(235, 234, 234);
-    padding: 10px;
-    color: rgb(47, 122, 226);
-    font-size: larger;
-    margin-bottom: 25px;
-}
-table{
-    width: 100%;
-}
-.list_item{
-    color: blue;
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
-}
-.list{
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 10px ;
-}
-li::marker{
-    color: rgb(0, 0, 0);
-    font-size: 1.4rem;
-}
-.paymentDetails{
-    list-style: none;
-    
+.section {
+  margin-bottom: 28px;
 }
 
-.paymentDetails li{
-    margin: 8px 0;
-    border-bottom: 2px solid rgb(197, 194, 194);
-    padding: 5px;
-}
-.paymentDetails li span{
-    font-weight: bold;
-    padding: 2px;
-    
-}
-.important-banner {
-  display: flex;
-  margin-top: 0px;
-  align-items: center;
-  background-color: darkblue;
-  color: white;
-  padding: 10px 20px;
-  overflow: hidden;
-  white-space: nowrap;
-  font-family: 'Segoe UI', sans-serif;
+.regTable {
+  min-width: 640px;
 }
 
-.important-label {
-  font-weight: bold;
-  margin-right: 20px;
-  font-size: 16px;
-  background-color: red;
-  padding: 6px 12px;
-  border-radius: 2px;
-  color: white;
+.regTable th,
+.regTable td {
+  text-align: center;
+  vertical-align: middle;
 }
 
-.marquee-container {
-  position: relative;
-  overflow: hidden;
-  flex: 1;
+.categoryHeader {
+  text-align: left !important;
+  width: 28%;
 }
 
-.marquee-content {
-  display: inline-block;
-  white-space: nowrap;
-  animation: scroll-left 25s linear infinite;
+.categoryCell {
+  text-align: left !important;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
-.marquee-content a {
-  color: #00ffff;
-  
-  text-decoration: none;
-  margin-right: 200px;
-  font-size: 16px;
+.groupHeader {
+  text-align: center !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.dateSub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.subHeaderRow th {
+  background-color: var(--color-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.paymentDetails {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.paymentRow {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 8px 16px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 0.92rem;
+}
+
+.paymentRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.paymentLabel {
   font-weight: 700;
+  color: var(--color-primary);
 }
 
-@keyframes scroll-left {
-  0% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(-100%);
+.paymentValue {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+@media (max-width: 600px) {
+  .paymentRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }

@@ -1,64 +1,49 @@
-import RightContent from "../RightContent/RightContent"
-import styles from "./Speakers.module.css"
-import data from "./data.json"
-import Footer from "../Footer/Footer"
-import ImportantBanner from "../ImportantLink/ImportantLink";
-const Speakers = ()=>{
-    return(
-        <>
-            <ImportantBanner/>
-            <div className="papaContainer">
-                <div className="leftContainer">
-                <div className={styles.heading}>
-                       Guest : 
-                    </div>
-                    <div className={styles.contianer_wrapper}>
-                        <div className={styles.container}>
-                            {
-                                data.Guest.map((item , index)=>{
-                                    return(
-                                        <div className={styles.card}>
-                                            <img src={item.img}></img>
-                                            <h2>{item.name}</h2>
-                                            <p className={styles.designation_title}>{item.title}</p>
-                                            <p>{item.institution} , {item.location}</p>
-                                        </div>
-                                    )
-                                })
-                            }
-                        </div>
-                    </div><div className={styles.heading}>
-                        Session Chair : 
-                    </div>
-                    <div className={styles.contianer_wrapper}>
-                        <div className={styles.container}>
-                            {
-                                data.SessionChair.map((item , index)=>{
-                                    return(
-                                        <div className={styles.card}>
-                                            <img src={item.img}></img>
-                                            <h2>{item.name}</h2>
-                                            <p className={styles.designation_title}>{item.title}</p>
-                                            <p>{item.institution} , {item.location}</p>
-                                        </div>
-                                    )
-                                })
-                            }
-                        </div>
-                    </div>
-                        {/* <div className={styles.container}>
-        <h2 style={{ textAlign: 'center',fontFamily: 'Poppins', width: '100%', marginTop: '50px',marginBottom:'50px', fontSize: '3.5rem' }}>
-            To be updated soon...
-        </h2>
-    </div> */}
-                </div>
-                <div className="rightContainer">
-                    <RightContent></RightContent>
-                </div>
-            </div>
-            <Footer></Footer>
-        </>
-    )
-}
+import PageLayout from "../ui/PageLayout";
+import PageHeading from "../ui/PageHeading";
+import ProfileCard from "../ui/ProfileCard";
+import cardStyles from "../ui/ProfileCard.module.css";
+import data from "./data.json";
+
+const Speakers = () => {
+  return (
+    <PageLayout>
+      <PageHeading title="Keynotes & Session Chairs" />
+
+      <section>
+        <h2 className="section-heading">Guest</h2>
+        <div className={cardStyles.grid}>
+          {data.Guest.map((item, index) => (
+            <ProfileCard
+              key={`guest-${index}-${item.name}`}
+              name={item.name}
+              role={item.title}
+              institution={item.institution}
+              location={item.location}
+              img={item.img}
+              showAvatar
+            />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-heading">Session Chair</h2>
+        <div className={cardStyles.grid}>
+          {data.SessionChair.map((item, index) => (
+            <ProfileCard
+              key={`chair-${index}-${item.name}`}
+              name={item.name}
+              role={item.title}
+              institution={item.institution}
+              location={item.location}
+              img={item.img}
+              showAvatar
+            />
+          ))}
+        </div>
+      </section>
+    </PageLayout>
+  );
+};
 
 export default Speakers;

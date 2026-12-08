@@ -1,0 +1,55 @@
+.venueCard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.imageWrap {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.imageWrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.venueDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.venueHeading {
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.venueAddress {
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: center !important;
+  margin: 0;
+}
+
+.mapWrap {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.mapIframe {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 45vw, 420px);
+  border: 0;
+}

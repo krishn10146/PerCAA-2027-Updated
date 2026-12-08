@@ -1,65 +1,41 @@
+import PageLayout from "../ui/PageLayout";
+import PageHeading from "../ui/PageHeading";
 import data from "./data.json";
-import RightContent from "../RightContent/RightContent";
-import "./LocalAttractions.css";
-import Footer from "../Footer/Footer";
-import ImportantBanner from "../ImportantLink/ImportantLink";
-
-// If you're using CSS Modules for heading styling:
-// import styles from "./LocalAttractions.module.css"; // <-- use if needed
+import styles from "./LocalAttractions.module.css";
 
 const LocalAttractions = () => {
   return (
-    <>
-      <ImportantBanner />
-      
+    <PageLayout>
+      <PageHeading title="Local Attractions" />
 
-      <div className="papaContainer">
-        
-        <div className="leftContainer">
-            {/* 👇 Heading inserted here */}
-      <div className="mainHeading">
-        <span className="titleLine"></span>
-        <h1>Local Attractions</h1>
-        <span className="titleLine"></span>
-      </div>
-      
-          <div className="attrations-container">
-            
-            {data.map((attraction, index) => (
-              <div className="attractions-info" key={index}>
-                <hr />
-                <div className="attraction-heading">
-                  <a
-                    href={attraction.wiki}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="no-link-style"
-                  >
-                    {attraction.name}
-                  </a>
-                </div>
+      <div className={styles.list}>
+        {data.map((attraction) => (
+          <article className={`card-surface ${styles.card}`} key={attraction.name}>
+            <h2 className={styles.heading}>
+              <a
+                href={attraction.wiki}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.headingLink}
+              >
+                {attraction.name}
+              </a>
+            </h2>
 
-                <div className="attraction-details">
-                  <div className="image-container">
-                    <img src={attraction.image} alt="" />
-                  </div>
-                  <div className="desc-container">
-                    {attraction.description}
-                  </div>
-                </div>
-                
+            <div className={styles.details}>
+              <div className={styles.imageWrap}>
+                <img
+                  src={attraction.image}
+                  alt={attraction.name}
+                  loading="lazy"
+                />
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rightContainer">
-          <RightContent />
-        </div>
+              <p className={styles.description}>{attraction.description}</p>
+            </div>
+          </article>
+        ))}
       </div>
-
-      <Footer />
-    </>
+    </PageLayout>
   );
 };
 

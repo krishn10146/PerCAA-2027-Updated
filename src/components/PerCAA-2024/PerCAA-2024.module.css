@@ -1,0 +1,42 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.glimpsesGallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.photoCard {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-bg-surface);
+}
+
+.photoCard img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photoCard:hover img {
+  transform: scale(1.03);
+}
+
+.bulletList {
+  padding-left: 20px;
+  line-height: 1.8;
+  color: var(--color-text-body);
+  font-size: 0.95rem;
+}
+
+@media screen and (max-width: 500px) {
+  .glimpsesGallery {
+    grid-template-columns: 1fr;
+  }
+}

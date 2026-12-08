@@ -1,17 +1,17 @@
-import React from 'react'
-import "./Crousal.css"
-import { useEffect } from 'react';
+import { useEffect } from "react";
+import "./Crousal.css";
+
 const Crousal = () => {
   useEffect(() => {
-    const images = document.querySelectorAll('.wimages > div');
+    const images = document.querySelectorAll(".wimages > div");
     let currentIndex = 0;
 
     const changeImage = () => {
       images.forEach((image, index) => {
         if (index === currentIndex) {
-          image.classList.add('active');
+          image.classList.add("active");
         } else {
-          image.classList.remove('active');
+          image.classList.remove("active");
         }
       });
 
@@ -22,18 +22,16 @@ const Crousal = () => {
 
     return () => clearInterval(interval);
   }, []);
+
   return (
-    <div class="work" id="work">
-      
-      <div class="wimages">
-        <img class="wimage1"></img>
-        <div class="wimage2"></div>
-        <div class="wimage3"></div>
-        {/* <div class="wimage4"></div> */}
-        {/* <div class="wimage5"></div> */}
+    <div className="work" id="work">
+      <div className="wimages">
+        <div className="wimage1" />
+        <div className="wimage2" />
+        <div className="wimage3" />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Crousal
+export default Crousal;

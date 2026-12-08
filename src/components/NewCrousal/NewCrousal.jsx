@@ -1,69 +1,101 @@
-import React, { useEffect, useRef } from 'react';
-import './NewCrousal.css';
+import { useEffect, useState } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import styles from "./NewCrousal.module.css";
+
+const SLIDES = [
+  {
+    src: "/TopCrousalIMages/new.jpeg",
+    alt: "Poornima College of Engineering campus overview",
+  },
+  {
+    src: "/TopCrousalIMages/1st.png",
+    alt: "PerCAA conference banner highlights",
+  },
+  {
+    src: "/TopCrousalIMages/Faculty.png",
+    alt: "Poornima College of Engineering faculty and conference organizers",
+  },
+];
 
 const NewCrousal = () => {
-    const slidesRef = useRef([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-    useEffect(() => {
-        const slides = slidesRef.current;
+  useEffect(() => {
+    if (paused) return undefined;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [paused]);
 
-        function addActive(slide) {
-            slide.classList.add('active');
-        }
+  const goPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  };
 
-        function removeActive(slide) {
-            slide.classList.remove('active');
-        }
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+  };
 
-        addActive(slides[0]);
-        const interval = setInterval(() => {
-            for (let i = 0; i < slides.length; i++) {
-                if (i + 1 === slides.length) {
-                    addActive(slides[0]);
-                    setTimeout(removeActive, 550, slides[i]);
-                    break;
-                }
-                if (slides[i].classList.contains('active')) {
-                    setTimeout(removeActive, 550, slides[i]);
-                    addActive(slides[i + 1]);
-                    break;
-                }
-            }
-        }, 5000);
-
-        return () => clearInterval(interval);
-    }, []);
-
-    return (
-        <div className="crousalCOmponent">
-
-        <div className="carousel">
-                <div className="carousel-item" ref={el => slidesRef.current[1] = el}>
-                    <img className="slide-image" src='/TopCrousalIMages/1st.png' ></img>
-                    
-                </div>
-                <div className="carousel-item" ref={el => slidesRef.current[0] = el}>
-                    <img className="slide-image" src='/TopCrousalIMages/new.jpeg' ></img>
-                    
-                </div>
-                
-                
-            {/*<div className="carousel-item" ref={el => slidesRef.current[2] = el}>
-            <img className="slide-image" src='/TopCrousalIMages/2.png' ></img>
-                 <div className="slide-image"
-                    style={{ backgroundImage: 'url(/TopCrousalIMages/DSC_2109.jpg)' }}>
-                </div> 
-            </div>*/}
-            <div className="carousel-item" ref={el => slidesRef.current[2] = el}>
-            <img className="slide-image" src='/TopCrousalIMages/Faculty.png' ></img>
-                {/* <div className="slide-image"
-                    style={{ backgroundImage: 'url(/TopCrousalIMages/PCE.jpg)' }}>
-                </div> */}
+  return (
+    <section
+      className={styles.wrapper}
+      aria-label="Conference highlights carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className={styles.carousel}>
+        <div
+          className={styles.track}
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+        >
+          {SLIDES.map((slide, idx) => (
+            <div key={slide.src} className={styles.slide}>
+              <img
+                className={styles.slideImage}
+                src={slide.src}
+                alt={slide.alt}
+                loading={idx === 0 ? "eager" : "lazy"}
+              />
             </div>
-            
+          ))}
         </div>
+
+        <button
+          type="button"
+          className={`${styles.navBtn} ${styles.prevBtn}`}
+          onClick={goPrev}
+          aria-label="Previous slide"
+        >
+          <FiChevronLeft />
+        </button>
+        <button
+          type="button"
+          className={`${styles.navBtn} ${styles.nextBtn}`}
+          onClick={goNext}
+          aria-label="Next slide"
+        >
+          <FiChevronRight />
+        </button>
+
+        <div className={styles.dots} role="tablist" aria-label="Slide selector">
+          {SLIDES.map((slide, idx) => (
+            <button
+              key={slide.src}
+              type="button"
+              role="tab"
+              aria-selected={idx === activeIndex}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`${styles.dot} ${
+                idx === activeIndex ? styles.dotActive : ""
+              }`}
+              onClick={() => setActiveIndex(idx)}
+            />
+          ))}
         </div>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default NewCrousal;

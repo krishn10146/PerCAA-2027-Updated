@@ -1,38 +1,44 @@
-import RightContent from "../RightContent/RightContent"
-import "./AuthorGuidelines.css";
-import Footer from "../Footer/Footer";
-import ImportantBanner from "../ImportantLink/ImportantLink";
+import { FiDownload, FiExternalLink } from "react-icons/fi";
+import PageLayout from "../ui/PageLayout";
+import PageHeading from "../ui/PageHeading";
+import styles from "./AuthorGuidelines.module.css";
 
-const AuthorGuidelines = ()=>{
-    return(
-        <>
-           <ImportantBanner/>
-            <div className="papaContainer">
-                <div className="leftContainer">
-                    <div className="author_guideline_heading">
-                        Author Guidelines
-                    </div>
-                    <div style={{ height: "600px", width: "100%" }}>
-      <iframe id="pdf-preview"
-        src="/docs/Author_Guidelines1.pdf"
-        title="PDF Preview"
-        width="70%"
-        height="70%"
-        style={{ border: "none" }}
-      ></iframe>
-    </div>
+const AuthorGuidelines = () => {
+  return (
+    <PageLayout>
+      <PageHeading title="Author Guidelines" />
 
-                    <div className="doc_container">
-                        <a href="/docs/Author_Guidelines1.doc" download="Paper Format" className="doc_details" >Click here for paper format</a>
-                    </div>
-                </div>
-                <div className="rightContainer">
-                        <RightContent></RightContent>
-                </div>
-            </div>
-            <Footer></Footer>
-        </>
-    )
-}
+      <div className="card-surface">
+        <div className={styles.actionsBar}>
+          <a
+            href="/docs/Author_Guidelines1.doc"
+            download="Paper Format"
+            className="btn btn-primary"
+          >
+            <FiDownload aria-hidden="true" />
+            Download Paper Format (.doc)
+          </a>
+          <a
+            href="/docs/Author_Guidelines1.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline"
+          >
+            <FiExternalLink aria-hidden="true" />
+            Open Guidelines PDF
+          </a>
+        </div>
 
-export default AuthorGuidelines
+        <div className={styles.pdfFrameWrap}>
+          <iframe
+            className={styles.pdfPreview}
+            src="/docs/Author_Guidelines1.pdf"
+            title="PerCAA Author Guidelines PDF Preview"
+          />
+        </div>
+      </div>
+    </PageLayout>
+  );
+};
+
+export default AuthorGuidelines;

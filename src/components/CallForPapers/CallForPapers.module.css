@@ -1,0 +1,50 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.cfpTable {
+  min-width: 600px;
+}
+
+.cfpTable td {
+  width: 33.33%;
+  font-size: 0.88rem;
+}
+
+.trackHeaderRow th {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 13px 16px;
+}
+
+.ctaRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.awardCallout {
+  padding: 12px 16px;
+  background: var(--color-bg-tint);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.subHeading {
+  margin: 22px 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  border-bottom: 1.5px solid var(--color-border);
+  padding-bottom: 6px;
+}
+
+.reviewList {
+  margin: 0 0 14px 20px;
+  color: var(--color-text-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}

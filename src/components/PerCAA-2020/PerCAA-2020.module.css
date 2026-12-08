@@ -1,0 +1,23 @@
+.comingSoonCard {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-bg-tint);
+  border-left: 5px solid var(--color-primary);
+}
+
+.comingSoonTitle {
+  font-size: clamp(1.6rem, 3vw, 2.4rem) !important;
+  font-weight: 800;
+  color: var(--color-primary) !important;
+  text-align: center !important;
+  margin-bottom: 10px !important;
+}
+
+.comingSoonSub {
+  color: var(--color-text-muted) !important;
+  text-align: center !important;
+}

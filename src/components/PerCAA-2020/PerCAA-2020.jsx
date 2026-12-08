@@ -1,35 +1,19 @@
-import './PerCAA-2020.css'; // plain CSS import
-import Footer from "../Footer/Footer";
-import RightContent from "../RightContent/RightContent";
-import ImportantBanner from "../ImportantLink/ImportantLink";
+import PageLayout from "../ui/PageLayout";
+import PageHeading from "../ui/PageHeading";
+import styles from "./PerCAA-2020.module.css";
 
 const PerCAA_2020 = () => {
   return (
-    <>
-      <ImportantBanner />
-      <div className="papaContainer">
-  <div className="leftContainer">
+    <PageLayout>
+      <PageHeading title="PerCAA-2020" />
 
-    {/* === Heading Only === */}
-    <div className="headingMain">
-      <h1>PerCAA-2020</h1>
-    </div>
-    <div className="comingSoonContainer">
-  <h1>Coming Soon...</h1>
-</div>
-
-
-  </div>
-
-        
-        {/* === Sidebar=== */}
-        <div className="rightContainer">
-          <RightContent />
-        </div>
-    </div>
-
-      <Footer />
-    </>
+      <div className={`card-surface ${styles.comingSoonCard}`}>
+        <p className={styles.comingSoonTitle}>Coming Soon...</p>
+        <p className={styles.comingSoonSub}>
+          Archive details and proceedings for PerCAA-2020 will be updated soon.
+        </p>
+      </div>
+    </PageLayout>
   );
 };
 

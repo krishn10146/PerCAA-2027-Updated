@@ -1,6 +1,5 @@
-import "./Footer.css";
+import { Link } from "react-router-dom";
 import {
-  FaEnvelope,
   FaPhone,
   FaMapMarkerAlt,
   FaGlobe,
@@ -9,102 +8,133 @@ import {
   FaInstagram,
   FaLinkedin,
 } from "react-icons/fa";
+import styles from "./Footer.module.css";
+
+const QUICK_LINKS_COL1 = [
+  { to: "/", label: "Home" },
+  { to: "/callForPaper", label: "Call for Papers" },
+  { to: "/author-guidelines", label: "Author Guidelines" },
+  { to: "/important-dates", label: "Important Dates" },
+  { to: "/organizing-committee", label: "Organizing Committee" },
+  { to: "/technical-committee", label: "Technical Program Committee" },
+  { to: "/local-organizing-comittee", label: "Local Organizing Committee" },
+];
+
+const QUICK_LINKS_COL2 = [
+  { to: "/registration", label: "Registration" },
+  { to: "/speakers", label: "Keynotes & Session Chairs" },
+  { to: "/PerCAA-2026", label: "PerCAA-2025" },
+  { to: "/PerCAA-2024", label: "PerCAA-2024" },
+  { to: "/PerCAA-2020", label: "PerCAA-2020" },
+  { to: "/venue", label: "Venue" },
+  { to: "/local-attractions", label: "Local Attractions" },
+  { to: "/publication", label: "Publication" },
+  { to: "/contact", label: "Contact" },
+];
 
 const Footer = () => {
   return (
-    <footer className="footer-container">
-      <div className="footer-content">
-        {/* About Section */}
-        <div className="footer-section about">
+    <footer className={styles.footer}>
+      <div className={styles.content}>
+        <div className={`${styles.section} ${styles.about}`}>
           <h3>PerCAA 2027</h3>
           <p>
-            International Conference on Pervasive Computing Advances and Applications (PerCAA 2027),
+            4<sup>th</sup> International Conference on Pervasive Computing Advances and Applications (PerCAA 2027),
             hosted by Poornima College of Engineering, Jaipur.
           </p>
         </div>
 
-        {/* Contact Section */}
-<div className="footer-section contact order-contact">
-  <h4>Contact Us</h4>
+        <div className={`${styles.section} ${styles.contact}`}>
+          <h4>Contact Us</h4>
 
-  <p style={{ display: 'flex', flexDirection: 'column', alignItems: 'start', gap: '5px' }}>
-  <span style={{ display: 'flex', alignItems: 'center' }}>
-    <FaPhone style={{ marginRight: '8px' , color:'white'}} />
-    <a href="tel:+919413069023" style={{ color: 'white', textDecoration: 'none' }}>
-      +91 9413069023,
-    </a><span style={{ display: 'flex', alignItems: 'center', marginLeft: '5px' }}>
-    <a href="tel:+919897257571" style={{ color: 'white', textDecoration: 'none' }}>+91 9897257571,
-    </a>
-  </span>
-  </span>
-  <span style={{ display: 'flex', alignItems: 'center', marginLeft: '24px' }}>
-    <a href="tel:+919509885411" style={{ color: 'white', textDecoration: 'none' }}>
-      +91 9509885411
-    </a>
-  </span>
-</p>
+          <div className={styles.contactRow}>
+            <FaPhone className={styles.icon} aria-hidden="true" />
+            <div className={styles.phoneList}>
+              <a href="tel:+919413069023">+91 9413069023</a>
+              <a href="tel:+919897257571">+91 9897257571</a>
+              <a href="tel:+919509885411">+91 9509885411</a>
+            </div>
+          </div>
 
+          <div className={styles.contactRow}>
+            <FaMapMarkerAlt className={styles.icon} aria-hidden="true" />
+            <a
+              href="https://www.google.com/maps?q=Poornima+College+of+Engineering,+Jaipur,+Rajasthan"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Poornima College of Engineering,
+              <br />
+              Jaipur, Rajasthan
+            </a>
+          </div>
 
+          <div className={styles.socialIcons}>
+            <a
+              href="https://www.facebook.com/Poornima.College.Engineering/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Poornima College Facebook"
+            >
+              <FaFacebook />
+            </a>
+            <a
+              href="https://twitter.com/poornimacollege"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Poornima College Twitter"
+            >
+              <FaTwitter />
+            </a>
+            <a
+              href="https://www.instagram.com/poornimacollege?igsh=MTVzeDQ4ZmF6anoxNQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Poornima College Instagram"
+            >
+              <FaInstagram />
+            </a>
+            <a
+              href="https://www.linkedin.com/school/poornima-college-of-engineering-jaipur/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Poornima College LinkedIn"
+            >
+              <FaLinkedin />
+            </a>
+          </div>
+        </div>
 
-
-  <p>
-    <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-  <FaMapMarkerAlt style={{ marginTop: '4px', marginRight: '8px' }} />
-  <a
-    href="https://www.google.com/maps?q=Poornima+College+of+Engineering,+Jaipur,+Rajasthan"
-    target="_blank"
-    rel="noopener noreferrer"
-    style={{ color: 'white', textDecoration: 'none', lineHeight: '1.5' }}
-  >
-    Poornima College of Engineering,<br />
-    Jaipur, Rajasthan
-  </a>
-</div>
-
-  </p>
-
-  <div className="social-icons">
-    <a href="https://www.facebook.com/Poornima.College.Engineering/"><FaFacebook /></a>
-    <a href="https://twitter.com/poornimacollege"><FaTwitter /></a>
-    <a href="https://www.instagram.com/poornimacollege?igsh=MTVzeDQ4ZmF6anoxNQ=="><FaInstagram /></a>
-    <a href="https://www.linkedin.com/school/poornima-college-of-engineering-jaipur/"><FaLinkedin /></a>
-  </div>
-</div>
-
-
-        {/* Quick Links */}
-        <div className="footer-section links order-links">
-          <h4 className="quick-links-heading">Quick Links</h4>
-          <div className="quick-links-container">
+        <div className={`${styles.section} ${styles.linksSection}`}>
+          <h4>Quick Links</h4>
+          <div className={styles.quickLinksGrid}>
             <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/callForPaper">Call for Papers</a></li>
-              <li><a href="/author-guidelines">Author Guidelines</a></li>
-              <li><a href="/important-dates">Important Dates</a></li>
-              <li><a href="/organizing-committee">Organizing Committee</a></li>
-              <li><a href="/technical-committee">Technical Program Committee</a></li>
-              <li><a href="/local-organizing-comittee">Local Organizing Committee</a></li>
+              {QUICK_LINKS_COL1.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link.label}</Link>
+                </li>
+              ))}
             </ul>
             <ul>
-              <li><a href="/registration">Registration</a></li>
-              <li><a href="/speakers">Keynotes & Session Chairs</a></li>
-              <li><a href="/percaa-2026">PerCAA-2025</a></li>
-              <li><a href="/percaa-2024">PerCAA-2024</a></li>
-              <li><a href="/percaa-2020">PerCAA-2020</a></li>
-              <li><a href="/venue">Venue</a></li>
-              <li><a href="/local-attractions">Local Attractions</a></li>
-              <li><a href="/publication">Publication</a></li>
+              {QUICK_LINKS_COL2.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Footer Bottom */}
-      <div className="footer-bottom">
-        <p>© 2026 Poornima College of Engineering | Designed & Developed by Team PerCAA</p>
-        <p class='bottom'>
-          <FaGlobe />{" "}
-          <a href="https://percaa.poornima.org" target="_blank" rel="noopener noreferrer">
+      <div className={styles.bottom}>
+        <p>© 2027 Poornima College of Engineering | Designed &amp; Developed by Team PerCAA</p>
+        <p className={styles.websiteRow}>
+          <FaGlobe aria-hidden="true" />
+          <a
+            href="https://percaa.poornima.org"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             percaa.poornima.org
           </a>
         </p>

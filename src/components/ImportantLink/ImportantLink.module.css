@@ -1,0 +1,80 @@
+.banner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  background: var(--color-primary);
+  padding: 6px 20px;
+  overflow: hidden;
+  border-top: 1px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-accent);
+}
+
+.label {
+  font-weight: 800;
+  margin-right: 16px;
+  font-size: 0.82rem;
+  background-color: var(--color-primary-dark);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  flex-shrink: 0;
+  letter-spacing: 0.8px;
+}
+
+.marqueeContainer {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.marqueeTrack {
+  display: inline-flex;
+  white-space: nowrap;
+  gap: 56px;
+  animation: scrollLeft 42s linear infinite;
+}
+
+.banner:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.item {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .banner {
+    min-height: 38px;
+    padding: 4px 10px;
+  }
+
+  .label {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    margin-right: 10px;
+  }
+
+  .item {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+    white-space: normal;
+  }
+}
