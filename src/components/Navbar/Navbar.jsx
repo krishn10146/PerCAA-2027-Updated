@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdClose } from "react-icons/io";
 import { FiChevronDown } from "react-icons/fi";
@@ -10,6 +10,7 @@ const NAV_GROUPS = [
     key: "announcement",
     label: "Announcement",
     items: [
+      { to: "/announcement", label: "All Announcements" },
       { to: "/callForPaper", label: "Call for Papers" },
       { to: "/author-guidelines", label: "Author Guidelines" },
       { to: "/important-dates", label: "Important Dates" },
@@ -36,6 +37,7 @@ const NAV_GROUPS = [
     key: "archive",
     label: "Archive",
     items: [
+      { to: "/archive", label: "Conference Archive" },
       { to: "/PerCAA-2026", label: "PerCAA-2025" },
       { to: "/PerCAA-2024", label: "PerCAA-2024" },
       { to: "/PerCAA-2020", label: "PerCAA-2020" },
@@ -45,6 +47,7 @@ const NAV_GROUPS = [
     key: "info",
     label: "Information",
     items: [
+      { to: "/information", label: "Information Hub" },
       { to: "/venue", label: "Venue" },
       { to: "/local-attractions", label: "Local Attractions" },
     ],
@@ -54,11 +57,36 @@ const NAV_GROUPS = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const navRef = useRef(null);
+  const { pathname } = useLocation();
 
   const closeAll = () => {
     setMobileOpen(false);
     setOpenDropdown(null);
   };
+
+  useEffect(() => {
+    closeAll();
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        closeAll();
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   const toggleDropdown = (key) => {
     setOpenDropdown((prev) => (prev === key ? null : key));
@@ -66,15 +94,20 @@ const Navbar = () => {
 
   return (
     <>
-      <button
-        type="button"
-        className={styles.toggleButton}
-        onClick={() => setMobileOpen((prev) => !prev)}
-        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={mobileOpen}
-      >
-        {mobileOpen ? <IoMdClose /> : <GiHamburgerMenu />}
-      </button>
+      <div className={styles.mobileBar}>
+        <Link to="/" className={styles.mobileBrand} onClick={closeAll}>
+          PerCAA 2027
+        </Link>
+        <button
+          type="button"
+          className={styles.toggleButton}
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <IoMdClose /> : <GiHamburgerMenu />}
+        </button>
+      </div>
 
       {mobileOpen && (
         <div
@@ -85,6 +118,7 @@ const Navbar = () => {
       )}
 
       <nav
+        ref={navRef}
         id="mainav"
         aria-label="Primary navigation"
         className={`${styles.navbar} ${mobileOpen ? styles.toggleActive : ""}`}
@@ -105,6 +139,7 @@ const Navbar = () => {
 
           {NAV_GROUPS.map((group) => {
             const isOpen = openDropdown === group.key;
+            const isGroupActive = group.items.some((item) => item.to === pathname);
             return (
               <li
                 key={group.key}
@@ -114,7 +149,9 @@ const Navbar = () => {
               >
                 <button
                   type="button"
-                  className={styles.dropdownTrigger}
+                  className={`${styles.dropdownTrigger} ${
+                    isGroupActive ? styles.activeLink : ""
+                  }`}
                   aria-expanded={isOpen}
                   onClick={() => toggleDropdown(group.key)}
                 >
@@ -129,13 +166,17 @@ const Navbar = () => {
                 <ul className={styles.dropdownMenu}>
                   {group.items.map((item) => (
                     <li key={item.to} className={styles.dropdownItem}>
-                      <Link
+                      <NavLink
                         to={item.to}
                         onClick={closeAll}
-                        className={styles.dropdownLink}
+                        className={({ isActive }) =>
+                          `${styles.dropdownLink} ${
+                            isActive ? styles.dropdownLinkActive : ""
+                          }`
+                        }
                       >
                         {item.label}
-                      </Link>
+                      </NavLink>
                     </li>
                   ))}
                 </ul>

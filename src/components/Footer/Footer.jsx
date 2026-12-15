@@ -12,6 +12,7 @@ import styles from "./Footer.module.css";
 
 const QUICK_LINKS_COL1 = [
   { to: "/", label: "Home" },
+  { to: "/announcement", label: "Announcements" },
   { to: "/callForPaper", label: "Call for Papers" },
   { to: "/author-guidelines", label: "Author Guidelines" },
   { to: "/important-dates", label: "Important Dates" },
@@ -23,9 +24,11 @@ const QUICK_LINKS_COL1 = [
 const QUICK_LINKS_COL2 = [
   { to: "/registration", label: "Registration" },
   { to: "/speakers", label: "Keynotes & Session Chairs" },
+  { to: "/archive", label: "Conference Archive" },
   { to: "/PerCAA-2026", label: "PerCAA-2025" },
   { to: "/PerCAA-2024", label: "PerCAA-2024" },
   { to: "/PerCAA-2020", label: "PerCAA-2020" },
+  { to: "/information", label: "Information Hub" },
   { to: "/venue", label: "Venue" },
   { to: "/local-attractions", label: "Local Attractions" },
   { to: "/publication", label: "Publication" },
@@ -37,10 +40,22 @@ const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.content}>
         <div className={`${styles.section} ${styles.about}`}>
-          <h3>PerCAA 2027</h3>
+          <div className={styles.brandRow}>
+            <img
+              src="/logos/PerCAA_logo.png"
+              alt="PerCAA 2027 Logo"
+              className={styles.footerLogo}
+              loading="lazy"
+            />
+            <div>
+              <h3>PerCAA 2027</h3>
+              <span className={styles.editionTag}>4th Edition • Dec 04–05, 2027</span>
+            </div>
+          </div>
           <p>
-            4<sup>th</sup> International Conference on Pervasive Computing Advances and Applications (PerCAA 2027),
-            hosted by Poornima College of Engineering, Jaipur.
+            4<sup>th</sup> International Conference on Pervasive Computing Advances
+            and Applications (PerCAA 2027), hosted by Poornima College of
+            Engineering, Jaipur.
           </p>
         </div>
 
@@ -127,7 +142,10 @@ const Footer = () => {
       </div>
 
       <div className={styles.bottom}>
-        <p>© 2027 Poornima College of Engineering | Designed &amp; Developed by Team PerCAA</p>
+        <p>
+          © 2027 Poornima College of Engineering | Designed &amp; Developed by Team
+          PerCAA
+        </p>
         <p className={styles.websiteRow}>
           <FaGlobe aria-hidden="true" />
           <a

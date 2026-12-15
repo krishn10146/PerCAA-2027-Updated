@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { FiCalendar, FiMapPin } from "react-icons/fi";
+import { CONFERENCE_CONFIG } from "../../data/importantDates";
 import styles from "./TopComp.module.css";
 
 function TopComp() {
@@ -38,12 +40,20 @@ function TopComp() {
         </Link>
 
         <div className={styles.topHead}>
-          <div className={styles.percaa}>PerCAA 2027</div>
-          <div className={styles.subtitle}>
+          <div className={styles.kicker}>International Conference</div>
+          <div className={styles.percaa}>{CONFERENCE_CONFIG.shortName}</div>
+          <p className={styles.subtitle}>
             4<sup>th</sup> International Conference on Pervasive Computing Advances and Applications
-          </div>
-          <div className={styles.dateBadge}>
-            04<sup>th</sup> - 05<sup>th</sup> December, 2027
+          </p>
+          <div className={styles.metaRow}>
+            <span className={styles.metaBadge}>
+              <FiCalendar aria-hidden="true" />
+              <span>04<sup>th</sup> – 05<sup>th</sup> December, 2027</span>
+            </span>
+            <span className={styles.metaBadge}>
+              <FiMapPin aria-hidden="true" />
+              <span>{CONFERENCE_CONFIG.venueShort}</span>
+            </span>
           </div>
         </div>
       </div>

@@ -1,5 +1,8 @@
+import { Link } from "react-router-dom";
+import { FiDownload, FiCalendar, FiArrowRight } from "react-icons/fi";
 import PageLayout from "../ui/PageLayout";
 import PageHeading from "../ui/PageHeading";
+import { IMPORTANT_DATES } from "../../data/importantDates";
 import styles from "./Registration.module.css";
 
 const Registration = () => {
@@ -41,7 +44,39 @@ const Registration = () => {
 
   return (
     <PageLayout>
-      <PageHeading title="Registration" />
+      <PageHeading
+        badge="Program & Registration"
+        title="Registration"
+        subtitle="Conference registration categories, fee structure, key dates, and official bank transfer details for PerCAA 2027."
+      />
+
+      <section className={styles.section}>
+        <div className="card-surface" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
+          <div>
+            <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--color-primary)", marginBottom: "4px" }}>
+              Conference Registration Form
+            </h2>
+            <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--color-text-secondary)" }}>
+              Download the official registration form or review the conference schedule &amp; important dates.
+            </p>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+            <a
+              href="/docs/RegistrationForm.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              <FiDownload aria-hidden="true" />
+              <span>Registration Form (.pdf)</span>
+            </a>
+            <Link to="/important-dates" className="btn btn-outline">
+              <FiCalendar aria-hidden="true" />
+              <span>Important Dates</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className={styles.section}>
         <h2 className="section-heading">Registration Fees</h2>
@@ -96,6 +131,36 @@ const Registration = () => {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className="section-heading">Schedule &amp; Key Milestones</h2>
+        <div className="table-scroll">
+          <table className="academic-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {IMPORTANT_DATES.map((item) => (
+                <tr key={item.event}>
+                  <td>{item.event}</td>
+                  <td style={{ fontWeight: 600, color: "var(--color-primary)" }}>
+                    {item.date[item.date.length - 1]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ marginTop: "16px" }}>
+          <Link to="/speakers" className="btn btn-outline">
+            <span>View Keynotes &amp; Session Chairs</span>
+            <FiArrowRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </PageLayout>

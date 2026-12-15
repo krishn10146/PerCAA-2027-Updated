@@ -1,45 +1,66 @@
 .wrapper {
-  margin-bottom: 24px;
   text-align: center;
+  margin-bottom: 28px;
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-bg-light) 100%);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--color-primary);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
 }
 
 .headingRow {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-}
-
-.title {
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-  font-weight: 800;
-  color: var(--color-primary);
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  margin: 0;
-  line-height: 1.25;
+  gap: 16px;
 }
 
 .titleLine {
   flex: 1;
-  max-width: 110px;
+  max-width: 80px;
   height: 2px;
-  background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-secondary), transparent);
+}
+
+.title {
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
 }
 
 .subtitle {
-  margin-top: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
+  margin: 10px auto 0;
+  max-width: 700px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
 }
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
   .wrapper {
-    margin-bottom: 18px;
+    padding: 18px 14px;
+    margin-bottom: 20px;
   }
 
   .titleLine {
-    max-width: 48px;
+    max-width: 32px;
   }
 }

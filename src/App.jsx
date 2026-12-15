@@ -6,6 +6,9 @@ import TopComp from "./components/topComp/TopComp";
 import Footer from "./components/Footer/Footer";
 import NotFound from "./components/ui/NotFound";
 import Home from "./components/HomeContent/Home";
+import Announcement from "./components/Announcement/Announcement";
+import Archive from "./components/Archive/Archive";
+import Information from "./components/Information/Information";
 import CallForPapers from "./components/CallForPapers/CallForPapers";
 import AuthorGuidelines from "./components/AuthorGuidelines/AuthorGuidelines";
 import ImportantDates from "./components/ImportantDates/ImportantDates";
@@ -39,6 +42,9 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/announcement" element={<Announcement />} />
+          <Route path="/archive" element={<Archive />} />
+          <Route path="/information" element={<Information />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/registration" element={<Registration />} />
           <Route path="/local-attractions" element={<LocalAttractions />} />

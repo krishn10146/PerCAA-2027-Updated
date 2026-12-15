@@ -1,52 +1,85 @@
 .section {
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 
-.publicationCard {
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.statusCard {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 28px;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-.textBlock {
-  flex: 1;
-  min-width: 0;
-}
-
-.logoWrap {
-  flex: 0 0 210px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-  background: var(--color-bg-tint);
-  border: 1px solid var(--color-border-subtle);
+.statusIcon {
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-md);
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
 }
 
-.logoWrap img {
-  width: 100%;
-  max-width: 180px;
-  height: auto;
+.statusBody {
+  flex: 1;
+}
+
+.statusTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 0 0 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.logosGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.logoCard {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.logoCard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.logoCard img {
+  max-height: 76px;
+  width: auto;
   object-fit: contain;
 }
 
-.note {
-  font-style: italic;
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 900px) {
-  .publicationCard {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 18px;
+@media screen and (max-width: 720px) {
+  .statusCard {
+    flex-direction: column;
   }
 
-  .logoWrap {
-    flex: none;
-    align-self: center;
-    width: min(240px, 100%);
+  .logosGrid {
+    grid-template-columns: 1fr;
   }
 }

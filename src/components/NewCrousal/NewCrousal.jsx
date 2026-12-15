@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import {
+  FiChevronLeft,
+  FiChevronRight,
+  FiCalendar,
+  FiMapPin,
+  FiArrowRight,
+} from "react-icons/fi";
+import { CONFERENCE_CONFIG } from "../../data/importantDates";
 import styles from "./NewCrousal.module.css";
 
 const SLIDES = [
@@ -25,7 +33,7 @@ const NewCrousal = () => {
     if (paused) return undefined;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % SLIDES.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(interval);
   }, [paused]);
 
@@ -39,8 +47,8 @@ const NewCrousal = () => {
 
   return (
     <section
-      className={styles.wrapper}
-      aria-label="Conference highlights carousel"
+      className={styles.hero}
+      aria-label="PerCAA 2027 Conference Hero"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -59,6 +67,42 @@ const NewCrousal = () => {
               />
             </div>
           ))}
+        </div>
+
+        <div className={styles.overlay} aria-hidden="true" />
+
+        <div className={styles.heroContent}>
+          <div className={styles.heroInner}>
+            <span className={styles.heroBadge}>
+              4<sup>th</sup> Edition &bull; International Conference
+            </span>
+            <h1 className={styles.heroTitle}>{CONFERENCE_CONFIG.shortName}</h1>
+            <p className={styles.heroSubtitle}>
+              4<sup>th</sup> International Conference on Pervasive Computing Advances
+              and Applications
+            </p>
+
+            <div className={styles.heroMeta}>
+              <div className={styles.metaPill}>
+                <FiCalendar aria-hidden="true" />
+                <span>04<sup>th</sup> – 05<sup>th</sup> December, 2027</span>
+              </div>
+              <div className={styles.metaPill}>
+                <FiMapPin aria-hidden="true" />
+                <span>Poornima College of Engineering, Jaipur, Rajasthan</span>
+              </div>
+            </div>
+
+            <div className={styles.heroActions}>
+              <Link to="/registration" className={styles.btnHeroPrimary}>
+                <span>Register Now</span>
+                <FiArrowRight aria-hidden="true" />
+              </Link>
+              <Link to="/callForPaper" className={styles.btnHeroSecondary}>
+                <span>Explore Conference</span>
+              </Link>
+            </div>
+          </div>
         </div>
 
         <button

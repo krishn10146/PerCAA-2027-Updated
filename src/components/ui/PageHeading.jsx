@@ -1,8 +1,9 @@
 import styles from "./PageHeading.module.css";
 
-const PageHeading = ({ title, subtitle }) => {
+const PageHeading = ({ title, subtitle, badge }) => {
   return (
     <div className={styles.wrapper}>
+      {badge && <span className={styles.badge}>{badge}</span>}
       <div className={styles.headingRow}>
         <span className={styles.titleLine} aria-hidden="true" />
         <h1 className={styles.title}>{title}</h1>
