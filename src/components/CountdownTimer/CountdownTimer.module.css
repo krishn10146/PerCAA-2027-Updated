@@ -184,7 +184,7 @@
 @media screen and (max-width: 900px) {
   .countdownSection {
     width: calc(100% - 36px);
-    margin: -24px auto 24px;
+    margin: 20px auto 24px;
   }
 }
 

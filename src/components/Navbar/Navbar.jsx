@@ -58,6 +58,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const navRef = useRef(null);
+  const toggleButtonRef = useRef(null);
   const { pathname } = useLocation();
 
   const closeAll = () => {
@@ -70,9 +71,24 @@ const Navbar = () => {
   }, [pathname]);
 
   useEffect(() => {
+    if (mobileOpen) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+    return undefined;
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const handleClickOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
+      const clickedNav = navRef.current && navRef.current.contains(e.target);
+      const clickedToggle =
+        toggleButtonRef.current && toggleButtonRef.current.contains(e.target);
+      if (!clickedNav && !clickedToggle) {
         setOpenDropdown(null);
+        setMobileOpen(false);
       }
     };
     const handleKeyDown = (e) => {
@@ -99,6 +115,7 @@ const Navbar = () => {
           PerCAA 2027
         </Link>
         <button
+          ref={toggleButtonRef}
           type="button"
           className={styles.toggleButton}
           onClick={() => setMobileOpen((prev) => !prev)}
