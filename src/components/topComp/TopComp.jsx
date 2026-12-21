@@ -4,8 +4,9 @@ import { FiCalendar, FiMapPin } from "react-icons/fi";
 import { CONFERENCE_CONFIG } from "../../data/importantDates";
 import styles from "./TopComp.module.css";
 
-function TopComp() {
+function TopComp({ isHome }) {
   const timeoutRef = useRef(null);
+  const Title = isHome ? "h1" : "div";
 
   useEffect(() => {
     return () => {
@@ -41,7 +42,7 @@ function TopComp() {
 
         <div className={styles.topHead}>
           <div className={styles.kicker}>International Conference</div>
-          <div className={styles.percaa}>{CONFERENCE_CONFIG.shortName}</div>
+          <Title className={styles.percaa}>{CONFERENCE_CONFIG.shortName}</Title>
           <p className={styles.subtitle}>
             4<sup>th</sup> International Conference on Pervasive Computing Advances and Applications
           </p>

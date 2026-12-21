@@ -39,7 +39,7 @@
   left: 14px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(150, 63, 13, 0.92);
+  background: var(--color-primary);
   color: var(--color-white);
   font-size: 0.76rem;
   font-weight: 700;

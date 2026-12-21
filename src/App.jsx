@@ -34,11 +34,13 @@ function ScrollToTop() {
 }
 
 function App() {
+  const { pathname } = useLocation();
+
   return (
     <>
       <ScrollToTop />
       <Navbar />
-      <TopComp />
+      <TopComp isHome={pathname === "/"} />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />

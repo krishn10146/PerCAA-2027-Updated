@@ -10,11 +10,16 @@
   overflow: hidden;
   border-radius: var(--radius-xl);
   padding: 32px 28px;
-  background: linear-gradient(135deg, rgba(34, 20, 13, 0.94) 0%, rgba(116, 47, 8, 0.92) 55%, rgba(150, 63, 13, 0.92) 100%);
+  background: linear-gradient(
+    125deg,
+    var(--color-primary-dark) 8%,
+    var(--color-nav-end) 58%,
+    var(--color-highlight)
+  );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 18px 44px rgba(31, 31, 31, 0.22);
+  box-shadow: 0 18px 40px rgb(var(--color-shadow-rgb) / 0.24);
   color: var(--color-white);
   text-align: center;
 }
@@ -39,7 +44,7 @@
 .glowOrbRight {
   width: 260px;
   height: 260px;
-  background: #f4a261;
+  background: var(--color-accent);
   bottom: -110px;
   right: -70px;
 }
@@ -62,7 +67,7 @@
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
-  color: #ffe7d4;
+  color: var(--color-bg-light);
   margin-bottom: 10px;
 }
 
@@ -115,7 +120,7 @@
   font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #ffd8bc;
+  color: var(--color-bg-light);
 }
 
 .statusBanner {
@@ -142,7 +147,7 @@
 }
 
 .statusIconEnded {
-  color: #ffd8bc;
+  color: var(--color-on-dark-muted);
   font-size: 1.5rem;
 }
 
@@ -155,7 +160,7 @@
   gap: 8px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #ffe8d6;
+  color: var(--color-on-dark-muted);
 }
 
 @keyframes tickPop {

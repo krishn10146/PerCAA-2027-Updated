@@ -5,7 +5,7 @@ import styles from "./ImportantDates.module.css";
 
 const ImportantDates = () => {
   return (
-    <PageLayout>
+    <PageLayout showSidebar={false}>
       <PageHeading title="Important Dates" />
 
       <div className="table-scroll">

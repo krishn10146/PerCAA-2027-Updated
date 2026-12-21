@@ -86,7 +86,7 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-bg-light) 0%, #f9e4d4 100%);
+  background: linear-gradient(135deg, var(--color-bg-light), var(--color-bg-hover));
   border: 2px solid var(--color-border);
   color: var(--color-primary);
   display: flex;

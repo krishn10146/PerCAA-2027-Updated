@@ -7,7 +7,6 @@ import {
   FiMapPin,
   FiArrowRight,
 } from "react-icons/fi";
-import { CONFERENCE_CONFIG } from "../../data/importantDates";
 import styles from "./NewCrousal.module.css";
 
 const SLIDES = [
@@ -48,7 +47,7 @@ const NewCrousal = () => {
   return (
     <section
       className={styles.hero}
-      aria-label="PerCAA 2027 Conference Hero"
+      aria-label="Conference photo carousel"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -73,15 +72,6 @@ const NewCrousal = () => {
 
         <div className={styles.heroContent}>
           <div className={styles.heroInner}>
-            <span className={styles.heroBadge}>
-              4<sup>th</sup> Edition &bull; International Conference
-            </span>
-            <h1 className={styles.heroTitle}>{CONFERENCE_CONFIG.shortName}</h1>
-            <p className={styles.heroSubtitle}>
-              4<sup>th</sup> International Conference on Pervasive Computing Advances
-              and Applications
-            </p>
-
             <div className={styles.heroMeta}>
               <div className={styles.metaPill}>
                 <FiCalendar aria-hidden="true" />

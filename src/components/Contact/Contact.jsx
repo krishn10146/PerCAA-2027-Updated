@@ -28,7 +28,7 @@ const CONTACTS = [
 
 const Contact = () => {
   return (
-    <PageLayout>
+    <PageLayout showSidebar={false}>
       <PageHeading
         badge="Get in Touch"
         title="Contact Details"
